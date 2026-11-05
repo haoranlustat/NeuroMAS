@@ -1,5 +1,18 @@
 # NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning
 
+<p align="center">
+  <a href="https://arxiv.org/abs/2605.16757"><img src="https://img.shields.io/badge/arXiv-2605.16757-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://openreview.net/pdf?id=psCz7NClif"><img src="https://img.shields.io/badge/Paper-OpenReview-8c1b13.svg" alt="OpenReview paper"></a>
+  <a href="https://huggingface.co/papers/2605.16757"><img src="https://img.shields.io/badge/%F0%9F%A4%97-HF%20Papers-ffd21e.svg" alt="Hugging Face Papers"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT license"></a>
+</p>
+
+**Haoran Lu, Luyang Fang, Wenxuan Zhong, Ping Ma**
+
+Published in the Proceedings of *The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration* (**STAI-X 2026**). **Paper Award Honorable Mention.**
+
+[Paper (OpenReview)](https://openreview.net/pdf?id=psCz7NClif) · [arXiv](https://arxiv.org/abs/2605.16757) · [Hugging Face Papers](https://huggingface.co/papers/2605.16757)
+
 NeuroMAS treats a multi-agent language system as a trainable, scalable, neural-network-like architecture. Language-agent nodes are connected by text-carrying edges: each node receives the task input and upstream messages, generates text for downstream nodes, and the whole architecture is optimized jointly with REINFORCE using only the final task reward.
 
 <p align="center">
@@ -9,6 +22,14 @@ NeuroMAS treats a multi-agent language system as a trainable, scalable, neural-n
 Nodes are **role-free but structure-aware**: no node is hand-assigned a role such as planner, critic, or verifier. Each node only knows its position in the topology and the required message format, while its functional specialization emerges from reward-driven training. Larger systems are built by **progressive growth**: a small trained topology is expanded and further trained, which is more reliable than training large topologies from scratch.
 
 This repository is a minimal reference implementation: one entry point that trains and evaluates NeuroMAS on a frozen Qwen3-0.6B backbone with per-node LoRA adapters.
+
+## Release status
+
+| Item | Status |
+|---|---|
+| Minimal reference implementation (Qwen3-0.6B backbone, per-node LoRA adapters, REINFORCE, progressive growth) | Available |
+| Full experiment code and configurations | Coming soon |
+| Trained model weights (LoRA adapters) | Coming soon |
 
 ## Installation
 
