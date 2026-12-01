@@ -1,10 +1,41 @@
+<div align="center">
+
 # NeuroMAS
+
+**Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning**
+
+[Haoran Lu](https://haoranlustat.github.io), Luyang Fang, Wenxuan Zhong, Ping Ma
+
+[![arXiv](https://img.shields.io/badge/arXiv-2605.16757-b31b1b.svg)](https://arxiv.org/abs/2605.16757)
+[![Venue](https://img.shields.io/badge/STAI--X-2026-1f6feb.svg)](https://arxiv.org/abs/2605.16757)
+[![Python](https://img.shields.io/badge/Python-3.12-3776ab.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discussions](https://img.shields.io/badge/GitHub-Discussions-181717.svg?logo=github)](https://github.com/haoranlustat/NeuroMAS/discussions)
+
+🏆 Paper Award Honorable Mention, STAI-X 2026
+
+</div>
+
+---
+
+## Overview
 
 NeuroMAS connects language-model agents through text messages and trains their
 independent LoRA adapters with a shared terminal reward. This repository contains
 NeuroMAS-3 and a parameter-matched Single-LLM RL baseline on ARC-Challenge.
 
-## Install
+**Contents**
+
+- [Installation](#installation)
+- [Data preparation](#data-preparation)
+- [Training and evaluation](#training-and-evaluation)
+- [Method details](#method-details)
+- [CPU tests](#cpu-tests)
+- [Code layout](#code-layout)
+- [Questions and feedback](#questions-and-feedback)
+- [Citation](#citation)
+
+## Installation
 
 Use Python 3.12 and install the dependencies:
 
@@ -14,7 +45,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Prepare data
+## Data preparation
 
 ```bash
 python prepare_data.py
@@ -22,33 +53,50 @@ python prepare_data.py
 
 The script downloads a pinned revision of
 [ARC-Challenge](https://huggingface.co/datasets/allenai/ai2_arc) and reconstructs
-the ordered examples listed in `data/arc_ids.json`: 300 training examples,
-30 development examples, and 200 test examples. Answer labels are mapped to A–D
-by their original choice positions. Source and output checksums are verified.
+the ordered examples listed in `data/arc_ids.json`:
 
-## Train and evaluate
+| Split | Examples |
+|---|---|
+| Training | 300 |
+| Development | 30 |
+| Test | 200 |
+
+Answer labels are mapped to A–D by their original choice positions. Source and
+output checksums are verified.
+
+## Training and evaluation
 
 ```bash
-python run.py --method nma3
-python run.py --method single
+python run.py --method nma3     # NeuroMAS-3
+python run.py --method single   # Single-LLM RL baseline
 ```
 
 Both commands use Qwen3-0.6B, seed 42, and 300 single-example updates in the fixed
 training order. Development evaluation runs every 100 updates. The earliest
 checkpoint with the highest development accuracy is selected for test evaluation.
-Re-running a command resumes its saved training checkpoint; completed runs are
-left intact. Use `--output PATH` for a separate run directory.
 
-NeuroMAS-3 has two sequential agents and a final aggregation agent. The first
-agent sends a text message to the second; the aggregation agent receives the
-outputs of both. Each agent has a rank-8 LoRA adapter with alpha 16. The single
-model has a rank-24 adapter with alpha 48.
+> [!TIP]
+> Re-running a command resumes its saved training checkpoint; completed runs are
+> left intact. Use `--output PATH` for a separate run directory.
 
-Training and evaluation use greedy generation with a 200-token limit per call.
-Prompts use raw text, without a chat template. Training sums the agents' mean
-token log probabilities, weighted by the final-answer reward minus the previous
-EMA baseline. A joint AdamW update follows global gradient clipping. The backbone
-is frozen, and dropout is disabled.
+## Method details
+
+**Architecture.** NeuroMAS-3 has two sequential agents and a final aggregation
+agent. The first agent sends a text message to the second; the aggregation agent
+receives the outputs of both.
+
+| Method | Agents | LoRA per agent |
+|---|---|---|
+| NeuroMAS-3 | 2 sequential + 1 aggregation | rank 8, alpha 16 |
+| Single-LLM RL | 1 | rank 24, alpha 48 |
+
+**Generation.** Training and evaluation use greedy generation with a 200-token
+limit per call. Prompts use raw text, without a chat template.
+
+**Joint training.** Training sums the agents' mean token log probabilities,
+weighted by the final-answer reward minus the previous EMA baseline. A joint AdamW
+update follows global gradient clipping. The backbone is frozen, and dropout is
+disabled.
 
 Configuration is defined in `neuromas/config.py`. Checkpoints, predictions, and
 run metrics are written to the selected output directory.
@@ -76,7 +124,17 @@ training/development/test workflow without downloading models or datasets.
 | `neuromas/trainer.py` | Joint updates and checkpoints |
 | `neuromas/experiment.py` | Training, model selection, and evaluation |
 
-## Paper
+## Questions and feedback
+
+We welcome questions about the method, the code, or reproducing the results.
+Please feel free to start a thread in
+[GitHub Discussions](https://github.com/haoranlustat/NeuroMAS/discussions);
+we will be glad to help. For bug reports, please open an
+[issue](https://github.com/haoranlustat/NeuroMAS/issues).
+
+## Citation
+
+If you find NeuroMAS useful in your research, please consider citing our paper:
 
 [NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning](https://arxiv.org/abs/2605.16757)
 
@@ -91,4 +149,4 @@ training/development/test workflow without downloading models or datasets.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project is released under the MIT License. See [LICENSE](LICENSE).
