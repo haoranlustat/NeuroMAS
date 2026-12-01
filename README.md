@@ -130,7 +130,9 @@ We welcome questions about the method, the code, or reproducing the results.
 Please feel free to start a thread in
 [GitHub Discussions](https://github.com/haoranlustat/NeuroMAS/discussions);
 we will be glad to help. For bug reports, please open an
-[issue](https://github.com/haoranlustat/NeuroMAS/issues).
+[issue](https://github.com/haoranlustat/NeuroMAS/issues). For other inquiries,
+please contact Haoran Lu at
+[haoranlu@fas.harvard.edu](mailto:haoranlu@fas.harvard.edu).
 
 ## Citation
 
@@ -142,7 +144,7 @@ If you find NeuroMAS useful in your research, please consider citing our paper:
 @inproceedings{lu2026neuromas,
   title = {NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning},
   author = {Lu, Haoran and Fang, Luyang and Zhong, Wenxuan and Ma, Ping},
-  booktitle = {STAI-X},
+  booktitle = {The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration (STAI-X 2026)},
   year = {2026}
 }
 ```

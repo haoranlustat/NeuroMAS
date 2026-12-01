@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning"
+authors:
+  - family-names: Lu
+    given-names: Haoran
+    affiliation: "Department of Statistics, Harvard University"
+    orcid: "https://orcid.org/0000-0002-8053-4162"
+    email: haoranlu@fas.harvard.edu
+  - family-names: Fang
+    given-names: Luyang
+  - family-names: Zhong
+    given-names: Wenxuan
+  - family-names: Ma
+    given-names: Ping
+repository-code: "https://github.com/haoranlustat/NeuroMAS"
+url: "https://arxiv.org/abs/2605.16757"
+license: MIT
+keywords:
+  - multi-agent systems
+  - reinforcement learning
+  - large language models
+  - LoRA
+preferred-citation:
+  type: conference-paper
+  title: "NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning"
+  authors:
+    - family-names: Lu
+      given-names: Haoran
+    - family-names: Fang
+      given-names: Luyang
+    - family-names: Zhong
+      given-names: Wenxuan
+    - family-names: Ma
+      given-names: Ping
+  collection-title: "The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration (STAI-X 2026)"
+  conference:
+    name: "The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration (STAI-X 2026)"
+  year: 2026
+  url: "https://arxiv.org/abs/2605.16757"
+  identifiers:
+    - type: other
+      value: "arXiv:2605.16757"
+      description: arXiv preprint
