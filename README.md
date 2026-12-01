@@ -130,9 +130,8 @@ We welcome questions about the method, the code, or reproducing the results.
 Please feel free to start a thread in
 [GitHub Discussions](https://github.com/haoranlustat/NeuroMAS/discussions);
 we will be glad to help. For bug reports, please open an
-[issue](https://github.com/haoranlustat/NeuroMAS/issues). For other inquiries,
-please contact Haoran Lu at
-[haoranlu@fas.harvard.edu](mailto:haoranlu@fas.harvard.edu).
+[issue](https://github.com/haoranlustat/NeuroMAS/issues). Feel free to contact us
+at [haoranlu@fas.harvard.edu](mailto:haoranlu@fas.harvard.edu).
 
 ## Citation
 
