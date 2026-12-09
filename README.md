@@ -4,7 +4,7 @@
 
 **Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning**
 
-[Haoran Lu](https://haoranlustat.github.io), Luyang Fang, Wenxuan Zhong, Ping Ma
+[Haoran Lu](https://haoranlustat.github.io), [Luyang Fang](https://luyangfang.github.io), [Wenxuan Zhong](https://zhonglabuga.github.io), [Ping Ma](https://bdalpingio.github.io)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2605.16757-b31b1b.svg)](https://arxiv.org/abs/2605.16757)
 [![Venue](https://img.shields.io/badge/STAI--X-2026-1f6feb.svg)](https://arxiv.org/abs/2605.16757)
