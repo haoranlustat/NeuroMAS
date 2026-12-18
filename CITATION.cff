@@ -33,11 +33,21 @@ preferred-citation:
       given-names: Wenxuan
     - family-names: Ma
       given-names: Ping
-  collection-title: "The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration (STAI-X 2026)"
+  collection-title: "Proceedings of the First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration"
+  volume: 335
+  start: 611
+  end: 623
+  editors:
+    - family-names: Zheng
+      given-names: Tian
+    - family-names: Zhang
+      given-names: Linjun
+  publisher:
+    name: "PMLR"
   conference:
     name: "The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration (STAI-X 2026)"
   year: 2026
-  url: "https://arxiv.org/abs/2605.16757"
+  url: "https://proceedings.mlr.press/v335/lu26b.html"
   identifiers:
     - type: other
       value: "arXiv:2605.16757"

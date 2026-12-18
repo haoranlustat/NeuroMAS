@@ -137,14 +137,22 @@ at [haoranlu@fas.harvard.edu](mailto:haoranlu@fas.harvard.edu).
 
 If you find NeuroMAS useful in your research, please consider citing our paper:
 
-[NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning](https://arxiv.org/abs/2605.16757)
+[NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning](https://proceedings.mlr.press/v335/lu26b.html).
+Haoran Lu, Luyang Fang, Wenxuan Zhong, Ping Ma. *Proceedings of the First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration*, PMLR 335:611-623, 2026.
 
 ```bibtex
-@inproceedings{lu2026neuromas,
+@InProceedings{pmlr-v335-lu26b,
   title = {NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning},
   author = {Lu, Haoran and Fang, Luyang and Zhong, Wenxuan and Ma, Ping},
-  booktitle = {The First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration (STAI-X 2026)},
-  year = {2026}
+  booktitle = {Proceedings of the First Conference on Statistics and Trustworthy AI for Cross (X)-Domain Acceleration},
+  pages = {611--623},
+  year = {2026},
+  editor = {Zheng, Tian and Zhang, Linjun},
+  volume = {335},
+  series = {Proceedings of Machine Learning Research},
+  month = {01 Aug},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v335/lu26b.html}
 }
 ```
 
